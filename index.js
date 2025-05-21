@@ -10,7 +10,6 @@ app.use(cors())
 app.use(express.json())
 
 
-
 // simple route
 app.get('/', (req, res)=> {
     res.send('server is running')
