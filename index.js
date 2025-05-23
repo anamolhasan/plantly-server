@@ -1,5 +1,5 @@
 const express = require("express");
-const { MongoClient, ServerApiVersion } = require("mongodb");
+const { MongoClient, ServerApiVersion, ObjectId } = require("mongodb");
 require("dotenv").config();
 const cors = require("cors");
 
@@ -52,6 +52,15 @@ async function run() {
       const result = await plantlyCollection.insertOne(newPlantly);
       res.send(result);
     });
+
+    app.delete('/plantly/:id', async(req, res)=>{
+      const id= req.params.id
+      const query = {_id: new ObjectId(id)}
+      const result = await plantlyCollection.deleteOne(query)
+      res.send(result)
+    })
+
+
 
     // users
     app.get("/users", async (req, res) => {
