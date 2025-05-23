@@ -45,6 +45,14 @@ async function run() {
       res.send(result);
     });
 
+    app.get('/plantly/:id', async(req, res)=>{
+      const id = req.params.id
+      const query = {_id: new ObjectId(id)}
+
+      const result = await plantlyCollection.findOne(query)
+      res.send(result)
+    })
+
     app.post("/plantly", async (req, res) => {
       const newPlantly = req.body;
       console.log(newPlantly);
