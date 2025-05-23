@@ -53,6 +53,20 @@ async function run() {
       res.send(result);
     });
 
+    app.put('/plantly/:id', async(req, res) => {
+      const id = req.params.id
+      const  filter = {_id: new ObjectId(id)}
+      const options = {upsert: true}
+      const updatePlant = req.body
+      const updateDoc = {
+        $set: updatePlant
+      }
+
+      const result = await plantlyCollection.updateOne(filter, updateDoc, options)
+      res.send(result)
+
+    })
+
     app.delete('/plantly/:id', async(req, res)=>{
       const id= req.params.id
       const query = {_id: new ObjectId(id)}
