@@ -1,6 +1,6 @@
 # 🌿 Plantly Server
 
-This is the **backend server** for the [Plantly](https://your-live-client-url.com) application — a full-stack plant care tracker where users can log, manage, and monitor the care of their indoor/outdoor plants.
+This is the **backend server** for the [Plantly](https://plantly-server-ten.vercel.app/) application — a full-stack plant care tracker where users can log, manage, and monitor the care of their indoor/outdoor plants.
 
 The server is built with **Express.js** and uses **MongoDB** as the database. It handles all CRUD operations and ensures secure communication with the frontend through RESTful APIs.
 
